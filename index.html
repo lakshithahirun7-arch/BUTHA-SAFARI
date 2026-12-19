@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1b4332">
+<meta name="description" content="Wanni Safari - Yala Safari and Wildlife Tours in Sri Lanka. Book your unforgettable wildlife adventure.">
+<title>Wanni Safari | Yala Wildlife Tours</title>
+
+<style>
+:root {
+  --green: #1b4332;
+  --light: #2d6a4f;
+  --gold: #d97706;
+  --white: #fff;
+  --bg: #f8faf9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: #222;
+  line-height: 1.6;
+}
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 15px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover { color: #fbbf24; }
+
+.menu {
+  display: none;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 570px;
+  background:
+  linear-gradient(#0008,#0009),
+  url('https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1600&q=85')
+  center/cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 50px 20px;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 7vw, 65px);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  max-width: 650px;
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 25px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 5px;
+  transition: .3s;
+}
+
+.gold { background: var(--gold); color: white; }
+.green { background: #16a34a; color: white; }
+
+.btn:hover { transform: translateY(-3px); }
+
+section {
+  padding: 65px 6%;
+}
+
+.heading {
+  text-align: center;
+  color: var(--green);
+  font-size: 32px;
+  margin-bottom: 35px;
+}
+
+.about {
+  max-width: 850px;
+  text-align: center;
+  margin: auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px #0001;
+}
+
+.card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.card-content { padding: 22px; }
+
+.card h3 {
+  color: var(--green);
+  margin-bottom: 10px;
+}
+
+.booking {
+  background: #e9f1ec;
+}
+
+form {
+  max-width: 550px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px #0001;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.submit {
+  width: 100%;
+  background: var(--green);
+  color: white;
+  padding: 14px;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+.contact {
+  text-align: center;
+  background: var(--green);
+  color: white;
+}
+
+.contact .heading { color: white; }
+
+footer {
+  background: #102b20;
+  color: white;
+  text-align: center;
+  padding: 22px;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 18px;
+  background: #16a34a;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 3px 12px #0004;
+  z-index: 999;
+}
+
+@media(max-width:700px) {
+  header { flex-wrap: wrap; }
+  .menu { display: block; }
+  nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding: 15px 0;
+  }
+  nav.active { display: flex; }
+  .hero { min-height: 500px; }
+  .hero p { font-size: 16px; }
+  section { padding: 45px 5%; }
+  .heading { font-size: 27px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🐆 WANNI SAFARI</div>
+  <div class="menu" onclick="toggleMenu()">☰</div>
+  <nav id="nav">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#safari" onclick="closeMenu()">Safari</a>
+    <a href="#booking" onclick="closeMenu()">Booking</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>WANNI SAFARI</h1>
+  <h2>YALA SAFARI & WILDLIFE TOURS</h2>
+  <p>Discover the wild beauty of Sri Lanka. Experience unforgettable wildlife adventures in Yala National Park.</p>
+  <div>
+    <a href="#booking" class="btn gold">Book Your Safari</a>
+    <a href="https://wa.me/94768581442" class="btn green">WhatsApp Us</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="heading">Welcome to Wanni Safari</h2>
+  <div class="about">
+    <p>
+      Explore the amazing wildlife of Yala National Park
+      with Wanni Safari. Discover beautiful landscapes,
+      wild elephants, leopards, crocodiles and many
+      wonderful birds in Sri Lanka.
+    </p>
+  </div>
+</section>
+
+<section id="safari">
+  <h2 class="heading">Our Safari Experiences</h2>
+  <div class="cards">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=900&q=80" alt="Wildlife safari">
+      <div class="card-content">
+        <h3>Morning Safari</h3>
+        <p>Enjoy the beautiful morning wildlife experience in Yala.</p>
+        <a href="#booking" class="btn gold">Book Now</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=900&q=80" alt="Wild leopard">
+      <div class="card-content">
+        <h3>Evening Safari</h3>
+        <p>Discover the amazing wildlife during the evening adventure.</p>
+        <a href="#booking" class="btn gold">Book Now</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=900&q=80" alt="Elephant">
+      <div class="card-content">
+        <h3>Wildlife Adventure</h3>
+        <p>Explore the natural beauty and wonderful animals of Sri Lanka.</p>
+        <a href="#booking" class="btn gold">Book Now</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <h2 class="heading">Book Your Safari</h2>
+
+  <form id="bookingForm">
+    <input type="text" id="name" placeholder="Your Full Name" required>
+    <input type="tel" id="phone" placeholder="Your Phone Number" required>
+    <input type="date" id="date" required>
+
+    <select id="package" required>
+      <option value="">Select Safari Package</option>
+      <option>Morning Safari</option>
+      <option>Evening Safari</option>
+      <option>Full Day Safari</option>
+    </select>
+
+    <select id="people" required>
+      <option value="">Number of People</option>
+      <option>1 Person</option>
+      <option>2 People</option>
+      <option>3 People</option>
+      <option>4 People</option>
+      <option>5+ People</option>
+    </select>
+
+    <textarea id="message" placeholder="Additional Message"></textarea>
+
+    <button type="submit" class="submit">
+      Send Booking via WhatsApp
+    </button>
+  </form>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="heading">Contact Wanni Safari</h2>
+  <p>Ready for your Yala Wildlife Adventure?</p>
+  <p>📞 076 858 1442</p>
+  <p>📍 Yala, Sri Lanka</p>
+  <a href="https://wa.me/94768581442" class="btn green">
+    Chat on WhatsApp
+  </a>
+</section>
+
+<footer>
+  <p>© 2026 WANNI SAFARI. All Rights Reserved.</p>
+  <p>Yala Safari & Wildlife Tours Sri Lanka</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/94768581442" target="_blank">
+  WhatsApp
+</a>
+
+<script>
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("active");
+}
+
+function closeMenu() {
+  document.getElementById("nav").classList.remove("active");
+}
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const phone = document.getElementById("phone").value;
+  const date = document.getElementById("date").value;
+  const pack = document.getElementById("package").value;
+  const people = document.getElementById("people").value;
+  const message = document.getElementById("message").value;
+
+  const text = `Hello Wanni Safari!
+
+I want to book a safari.
+
+Name: ${name}
+Phone: ${phone}
+Date: ${date}
+Package: ${pack}
+People: ${people}
+Message: ${message}`;
+
+  window.open(
+    "https://wa.me/94768581442?text=" + encodeURIComponent(text),
+    "_blank"
+  );
+});
+</script>
+
+</body>
+</html>
